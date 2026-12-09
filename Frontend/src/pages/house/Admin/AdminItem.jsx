@@ -31,7 +31,6 @@ const AddItem = () => {
   const [products, setProducts] = useState([]);
   const [searchFilter, setSearchFilter] = useState("");
   const [loadingProducts, setLoadingProducts] = useState(false);
-
   const fetchProducts = async () => {
     setLoadingProducts(true);
     try {

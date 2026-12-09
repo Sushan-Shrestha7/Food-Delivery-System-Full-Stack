@@ -57,7 +57,6 @@ export class CartService {
     const existingItem = cart.items.find(
       (item) => item.productId === dto.productId,
     );
-
     if (existingItem) {
       existingItem.quantity += dto.quantity;
       await this.cartItemRepository.save(existingItem);

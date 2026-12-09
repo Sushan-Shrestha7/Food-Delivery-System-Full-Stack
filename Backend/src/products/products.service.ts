@@ -50,4 +50,5 @@ export class ProductsService {
       message: `Product "${product.name}" deleted successfully`,
       deletedProduct: product,
     };
-  }}
+  }
+}

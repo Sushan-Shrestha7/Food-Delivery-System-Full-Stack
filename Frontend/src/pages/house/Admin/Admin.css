@@ -426,6 +426,14 @@
 }
 
 @media (max-width: 600px) {
+  .admin-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+  .admin-tab-btn {
+    flex: 0 0 auto;
+  }
   .admin-delete-input-group {
     flex-direction: column;
   }

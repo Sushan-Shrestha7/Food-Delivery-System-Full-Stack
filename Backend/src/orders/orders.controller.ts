@@ -29,6 +29,11 @@ export class OrdersController {
     return this.ordersService.findAllForUser(user.id);
   }
 
+  @Get("last-address")
+  getLastAddress(@CurrentUser() user: User) {
+    return this.ordersService.getLastAddress(user.id);
+  }
+
   @Get(":id")
   findOne(@CurrentUser() user: User, @Param("id") id: string) {
     return this.ordersService.findOneForUser(user.id, id);

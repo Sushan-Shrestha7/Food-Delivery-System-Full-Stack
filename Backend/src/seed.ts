@@ -5,270 +5,52 @@ import { Product } from "./products/entities/product.entity";
 
 const products = [
   {
-    name: "Veg salad",
-    imageUrl: "food_2.png",
-    price: 220,
-    category: "Salad",
-    description:
-      "Fresh seasonal vegetables tossed in a light lemon and olive oil dressing",
-  },
-  {
-    name: "Clover Salad",
-    imageUrl: "food_3.png",
-    price: 260,
-    category: "Salad",
-    description:
-      "Crisp mixed greens with toasted walnuts and a tangy vinaigrette",
-  },
-  {
-    name: "Chicken Salad",
-    imageUrl: "food_4.png",
-    price: 320,
-    category: "Salad",
-    description:
-      "Grilled chicken breast over mixed greens with a herb yogurt dressing",
-  },
-
-
-  {
-    name: "Lasagna Rolls",
-    imageUrl: "food_5.png",
-    price: 280,
-    category: "Rolls",
-    description:
-      "Rolled pasta sheets filled with cheese and minced meat, baked in tomato sauce",
-  },
-  {
-    name: "Peri Peri Rolls",
-    imageUrl: "food_6.png",
-    price: 220,
-    category: "Rolls",
-    description:
-      "Spicy peri-peri chicken wrapped in a soft flatbread with pickled onions",
-  },
-  {
-    name: "Chicken Rolls",
-    imageUrl: "food_7.png",
-    price: 240,
-    category: "Rolls",
-    description:
-      "Shredded chicken with fresh vegetables wrapped in a warm paratha",
-  },
-  {
-    name: "Veg Rolls",
-    imageUrl: "food_8.png",
-    price: 180,
-    category: "Rolls",
-    description:
-      "Crispy mixed-vegetable filling wrapped and lightly fried until golden",
-  },
-
-
-  {
-    name: "Ripple Ice Cream",
-    imageUrl: "food_9.png",
+    name: "Fried Potato",
+    imageUrl: "fried potato.jpg",
     price: 150,
-    category: "Deserts",
+    category: "Rice",
     description:
-      "Creamy vanilla ice cream swirled with a fruit and berry ripple",
+      "Crispy fried potatoes seasoned with traditional Nepali spices.",
   },
   {
-    name: "Fruit Ice Cream",
-    imageUrl: "food_10.png",
-    price: 180,
-    category: "Deserts",
-    description:
-      "Mixed fresh seasonal fruit blended into a smooth chilled scoop",
-  },
-  {
-    name: "Jar Ice Cream",
-    imageUrl: "food_11.png",
-    price: 200,
-    category: "Deserts",
-    description:
-      "Layered ice cream served in a jar with crushed cookies and toppings",
-  },
-  {
-    name: "Vanilla Ice Cream",
-    imageUrl: "food_12.png",
-    price: 120,
-    category: "Deserts",
-    description:
-      "Classic rich and creamy vanilla ice cream made with real vanilla bean",
-  },
-
-
-  {
-    name: "Chicken Sandwich",
-    imageUrl: "food_13.png",
-    price: 250,
-    category: "Sandwich",
-    description:
-      "Grilled chicken breast with lettuce, tomato, and mayo on toasted bread",
-  },
-  {
-    name: "Vegan Sandwich",
-    imageUrl: "food_14.png",
-    price: 220,
-    category: "Sandwich",
-    description: "Plant-based patty with fresh vegetables and a vegan spread",
-  },
-  {
-    name: "Grilled Sandwich",
-    imageUrl: "food_15.png",
-    price: 200,
-    category: "Sandwich",
-    description:
-      "Toasted sandwich filled with melted cheese and grilled vegetables",
-  },
-  {
-    name: "Bread Sandwich",
-    imageUrl: "food_16.png",
-    price: 180,
-    category: "Sandwich",
-    description:
-      "Soft bread layered with fresh vegetables, chutney, and spices",
-  },
-
-
-  {
-    name: "Cup Cake",
-    imageUrl: "food_17.png",
-    price: 150,
-    category: "Cake",
-    description:
-      "Soft vanilla cupcake topped with buttercream frosting and sprinkles",
-  },
-  {
-    name: "Vegan Cake",
-    imageUrl: "food_18.png",
-    price: 220,
-    category: "Cake",
-    description: "Dairy-free chocolate cake made with plant-based ingredients",
-  },
-  {
-    name: "Butterscotch Cake",
-    imageUrl: "food_19.png",
+    name: "Pork Meat",
+    imageUrl: "pork meat.jpg",
     price: 350,
-    category: "Cake",
-    description: "Rich butterscotch sponge layered with caramel cream and nuts",
-  },
-  {
-    name: "Sliced Cake",
-    imageUrl: "food_20.png",
-    price: 250,
-    category: "Cake",
-    description: "Classic vanilla sponge cake sliced and served fresh",
-  },
-
-
-  {
-    name: "Garlic Mushroom",
-    imageUrl: "food_21.png",
-    price: 240,
-    category: "Pure Veg",
-    description: "Sauteed mushrooms tossed in garlic butter and fresh herbs",
-  },
-  {
-    name: "Fried Cauliflower",
-    imageUrl: "food_22.png",
-    price: 200,
-    category: "Pure Veg",
-    description: "Crispy battered cauliflower florets served with a spicy dip",
-  },
-  {
-    name: "Mix Veg Pulao",
-    imageUrl: "food_23.png",
-    price: 220,
-    category: "Pure Veg",
+    category: "Meat",
     description:
-      "Fragrant basmati rice cooked with mixed vegetables and whole spices",
+      "Tender pork meat cooked with authentic Nepali spices, garlic, and herbs.",
   },
   {
-    name: "Rice Zucchini",
-    imageUrl: "food_24.png",
-    price: 200,
-    category: "Pure Veg",
+    name: "Fried Rice",
+    imageUrl: "fried rice.jpg",
+    price: 180,
+    category: "Rice",
     description:
-      "Steamed rice served with sauteed zucchini, herbs, and a soft egg",
-  },
-
-
-  {
-    name: "Cheese Pasta",
-    imageUrl: "food_25.png",
-    price: 320,
-    category: "Pasta",
-    description: "Penne pasta tossed in a rich, gooey cheese sauce",
+      "Delicious stir-fried rice mixed with fresh vegetables and flavorful seasonings.",
   },
   {
-    name: "Tomato Pasta",
-    imageUrl: "food_26.png",
+    name: "Sel Roti",
+    imageUrl: "sel roti.jpg",
+    price: 50,
+    category: "Nepali Food",
+    description:
+      "Traditional Nepali rice bread with a crispy outside and soft, sweet inside.",
+  },
+  {
+    name: "Fried Chicken",
+    imageUrl: "fried chicken.jpg",
     price: 300,
-    category: "Pasta",
-    description: "Pasta in a classic tomato and basil sauce with parmesan",
+    category: "Meat",
+    description:
+      "Juicy chicken pieces fried until golden and crispy with delicious Nepali spices.",
   },
   {
-    name: "Creamy Pasta",
-    imageUrl: "food_27.png",
+    name: "Sakuwa",
+    imageUrl: "sakuwa.jpg",
     price: 350,
-    category: "Pasta",
-    description: "Pasta tossed in a creamy garlic parmesan sauce",
-  },
-  {
-    name: "Chicken Pasta",
-    imageUrl: "food_28.png",
-    price: 420,
-    category: "Pasta",
-    description: "Pasta with grilled chicken strips in a creamy herb sauce",
-  },
-
-
-  {
-    name: "Butter Noodles",
-    imageUrl: "food_29.png",
-    price: 220,
-    category: "Noodles",
-    description: "Stir-fried noodles tossed in butter, garlic, and fresh herbs",
-  },
-  {
-    name: "Veg Noodles",
-    imageUrl: "food_30.png",
-    price: 180,
-    category: "Noodles",
-    description: "Classic vegetable chowmein stir-fried with soy sauce",
-  },
-  {
-    name: "Somen Noodles",
-    imageUrl: "food_31.png",
-    price: 250,
-    category: "Noodles",
+    category: "Meat",
     description:
-      "Thin wheat noodles stir-fried with fresh vegetables and sesame oil",
-  },
-  {
-    name: "Cooked Noodles",
-    imageUrl: "food_32.png",
-    price: 200,
-    category: "Noodles",
-    description: "Soft boiled noodles served in a light vegetable broth",
-  },
-
-
-  {
-    name: "Fried Momo",
-    imageUrl: "momo_1.png",
-    price: 180,
-    category: "Momo",
-    description:
-      "Traditional Fried dumplings filled with spiced minced meat and herbs",
-  },
-  {
-    name: "Jhol Momo",
-    imageUrl: "jhol_momo.png",
-    price: 220,
-    category: "Momo",
-    description: "Steamed momos served in a tangy, spiced sesame-tomato broth",
+      "Traditional Nepali-style marinated meat grilled to perfection with a smoky and spicy flavor.",
   },
 ];
 
@@ -281,8 +63,9 @@ async function seed() {
   } catch (err) {
     console.warn(
       "productRepo.clear() failed (likely a foreign key constraint from existing orders). " +
-      "Falling back to delete-all instead.",
+        "Falling back to delete-all instead.",
     );
+
     await productRepo.createQueryBuilder().delete().from(Product).execute();
   }
 

@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useState, useCallback } from "react";
 import axios from "axios";
 import { food_list } from "../assets/frontend_assets/assets";
 
@@ -6,99 +6,122 @@ export const StoreContext = createContext(null);
 
 const url = "http://localhost:5000";
 
-const parseJwt = (tok) => {
-  if (!tok) return null;
+const parseJwt = (token) => {
   try {
-    const base64Url = tok.split(".")[1];
-    if (!base64Url) return null;
-    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
-    const jsonPayload = decodeURIComponent(
-      atob(base64)
-        .split("")
-        .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
-        .join(""),
+    return JSON.parse(
+      atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")),
     );
-    return JSON.parse(jsonPayload);
   } catch {
     return null;
-  }};
+  }
+};
 
-const StoreContextProvider = (props) => {
+const StoreContextProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState({});
-  const [token, setToken] = useState(localStorage.getItem("token") || "");
+  const [token, updateToken] = useState(localStorage.getItem("token") || "");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const setToken = (value) => {
+    localStorage.setItem("token", value);
+    updateToken(value);
+  };
 
   const user = parseJwt(token);
   const isAdmin = user?.role === "admin";
 
-  const authHeaders = () => ({
+  const authConfig = {
     headers: { Authorization: `Bearer ${token}` },
-  });
+  };
 
-  const loadCart = async () => {
-    if (!token) return;
-    try {
-      const res = await axios.get(`${url}/api/cart`, authHeaders());
-      const items = {};
-      for (const item of res.data.cart.items) {
-        items[item.productId] = item.quantity;
-      }
-      setCartItems(items);
-    } catch (err) {
-      console.error("Failed to load cart", err);
-    }};
-
-  const addToCart = async (itemId) => {
+  // Load cart
+  const loadCart = useCallback(async () => {
     if (!token) {
-      alert("Please sign in to add items to your cart");
+      setCartItems({});
       return;
     }
-    setCartItems((prev) => ({ ...prev, [itemId]: (prev[itemId] || 0) + 1 }));
+
+    try {
+      const { data } = await axios.get(`${url}/api/cart`, authConfig);
+
+      const items = {};
+      data.cart?.items?.forEach((item) => {
+        items[item.productId] = item.quantity;
+      });
+
+      setCartItems(items);
+    } catch (error) {
+      console.error(
+        "Failed to load cart:",
+        error.response?.data || error.message,
+      );
+    }
+  }, [token]);
+
+  // Add item
+  const addToCart = async (itemId) => {
+    if (!token) return alert("Please sign in first!");
+
+    setCartItems((prev) => ({
+      ...prev,
+      [itemId]: (prev[itemId] || 0) + 1,
+    }));
+
     try {
       await axios.post(
         `${url}/api/cart/add`,
         { productId: itemId, quantity: 1 },
-        authHeaders(),
+        authConfig,
       );
-    } catch (err) {
-      console.error("Failed to add to cart", err);
+    } catch (error) {
+      console.error("Add to cart failed:", error);
       loadCart();
-    }};
+    }
+  };
 
+  // Remove item
   const removeFromCart = async (itemId) => {
     if (!token) return;
-    const newQty = (cartItems[itemId] || 0) - 1;
-    setCartItems((prev) => ({ ...prev, [itemId]: Math.max(newQty, 0) }));
+
+    const quantity = (cartItems[itemId] || 0) - 1;
+
+    setCartItems((prev) => ({
+      ...prev,
+      [itemId]: Math.max(quantity, 0),
+    }));
+
     try {
-      if (newQty <= 0) {
-        await axios.delete(
-          `${url}/api/cart/remove/${Number(itemId)}`,
-          authHeaders(),
-        );
+      if (quantity <= 0) {
+        await axios.delete(`${url}/api/cart/remove/${itemId}`, authConfig);
       } else {
         await axios.put(
           `${url}/api/cart/update`,
-          { productId: Number(itemId), quantity: newQty },
-          authHeaders(),
+          { productId: itemId, quantity },
+          authConfig,
         );
-      }} catch (err) {
-      console.error("Failed to update cart", err);
+      }
+    } catch (error) {
+      console.error("Remove from cart failed:", error);
       loadCart();
-    }};
+    }
+  };
 
+  // Clear cart
   const clearCart = async () => {
     setCartItems({});
+
     if (!token) return;
+
     try {
-      await axios.delete(`${url}/api/cart/clear`, authHeaders());
-    } catch (err) {
-      console.error("Failed to clear cart", err);
-    }};
+      await axios.delete(`${url}/api/cart/clear`, authConfig);
+    } catch (error) {
+      console.error("Clear cart failed:", error);
+      loadCart();
+    }
+  };
 
   useEffect(() => {
-    if (token) {
-      loadCart();
-    }}, [token]);
+    loadCart();
+  }, [loadCart]);
 
   const contextValue = {
     url,
@@ -119,7 +142,7 @@ const StoreContextProvider = (props) => {
 
   return (
     <StoreContext.Provider value={contextValue}>
-      {props.children}
+      {children}
     </StoreContext.Provider>
   );
 };

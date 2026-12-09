@@ -32,6 +32,12 @@ import food_31 from "../assets/frontend_assets/food_31.png";
 import food_32 from "../assets/frontend_assets/food_32.png";
 import momo_1 from "../assets/frontend_assets/momo_1.png";
 import jhol_momo from "../assets/frontend_assets/jhol_momo.png";
+import fried_potato from "../assets/frontend_assets/fried potato.jpg";
+import pork_meat from "../assets/frontend_assets/pork meat.jpg";
+import fried_rice from "../assets/frontend_assets/fried rice.jpg";
+import sel_roti from "../assets/frontend_assets/sel roti.png";
+import fried_chicken from "../assets/frontend_assets/fried chicken.jpg";
+import sakuwa from "../assets/frontend_assets/sakuwa.jpg";
 
 const staticImageMap = {
   "food_1.png": food_1,
@@ -68,6 +74,13 @@ const staticImageMap = {
   "food_32.png": food_32,
   "momo_1.png": momo_1,
   "jhol_momo.png": jhol_momo,
+  "fried potato.jpg": fried_potato,
+  "pork meat.jpg": pork_meat,
+  "fried rice.jpg": fried_rice,
+  "sel roti.jpg": sel_roti,
+  "sel roti.png": sel_roti,
+  "fried chicken.jpg": fried_chicken,
+  "sakuwa.jpg": sakuwa,
 };
 
 const BACKEND_URL = import.meta.env?.VITE_API_URL || "http://localhost:5000";

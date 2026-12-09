@@ -10,6 +10,7 @@ import { OrderItem } from "./entities/order-item.entity";
 import { Cart } from "../cart/entities/cart.entity";
 import { CartItem } from "../cart/entities/cart-item.entity";
 import { Product } from "../products/entities/product.entity";
+import { User } from "../users/entities/user.entity";
 import { PlaceOrderDto } from "./dto/place-order.dto";
 
 const FLAT_DELIVERY_FEE = 50;
@@ -84,6 +85,8 @@ export class OrdersService {
 
       await manager.remove(CartItem, cart.items);
 
+      await this.updateUserSavedAddress(manager, userId, dto.deliveryAddress);
+
       return { message: "Order placed successfully", order: savedOrder };
     });
   }
@@ -156,8 +159,57 @@ export class OrdersService {
 
       await manager.remove(CartItem, cart.items);
 
+      await this.updateUserSavedAddress(manager, userId, dto.deliveryAddress);
+
       return { message: "Order placed successfully", order: savedOrder };
     });
+  }
+
+  private async updateUserSavedAddress(
+    manager: any,
+    userId: string,
+    address: any,
+  ) {
+    try {
+      const user = await manager.findOne(User, { where: { id: userId } });
+      if (user) {
+        const existing: any[] = Array.isArray(user.addresses)
+          ? user.addresses
+          : [];
+        const filtered = existing.filter(
+          (a) =>
+            !(
+              a.line1?.toLowerCase() === address.line1?.toLowerCase() &&
+              a.city?.toLowerCase() === address.city?.toLowerCase() &&
+              a.phone === address.phone
+            ),
+        );
+        user.addresses = [address, ...filtered].slice(0, 5);
+        await manager.save(User, user);
+      }
+    } catch (err) {
+      // Don't fail the order if address persistence has an issue
+      console.warn("Could not persist address to user profile:", err);
+    }
+  }
+
+  async getLastAddress(userId: string) {
+    const user = await this.dataSource
+      .getRepository(User)
+      .findOne({ where: { id: userId } });
+    if (user && Array.isArray(user.addresses) && user.addresses.length > 0) {
+      return { address: user.addresses[0], source: "saved" };
+    }
+
+    const lastOrder = await this.ordersRepository.findOne({
+      where: { userId },
+      order: { placedAt: "DESC" },
+    });
+    if (lastOrder && lastOrder.deliveryAddress) {
+      return { address: lastOrder.deliveryAddress, source: "last_order" };
+    }
+
+    return { address: null, source: "none" };
   }
 
   findAllForUser(userId: string) {

@@ -38,14 +38,20 @@ const createCustomPinIcon = () =>
     popupAnchor: [0, -44],
   });
 
-export default function BanepaLocationPicker({ onLocationSelect }) {
+export default function BanepaLocationPicker({ onLocationSelect, initialAddress = "" }) {
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
   const markerRef = useRef(null);
   const onLocationSelectRef = useRef(onLocationSelect);
 
   const [loading, setLoading] = useState(false);
-  const [selectedAddress, setSelectedAddress] = useState("");
+  const [selectedAddress, setSelectedAddress] = useState(initialAddress || "");
+
+  useEffect(() => {
+    if (initialAddress) {
+      setSelectedAddress(initialAddress);
+    }
+  }, [initialAddress]);
 
   useEffect(() => {
     onLocationSelectRef.current = onLocationSelect;

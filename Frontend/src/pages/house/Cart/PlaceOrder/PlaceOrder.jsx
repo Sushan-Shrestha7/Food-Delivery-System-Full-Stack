@@ -16,23 +16,88 @@ const NEPAL_PROVINCES = [
 ];
 
 const PlaceOrder = () => {
-  const { url, token } = useContext(StoreContext);
+  const { url, token, user } = useContext(StoreContext);
   const navigate = useNavigate();
 
-  const [data, setData] = useState({
-    line1: "",
-    line2: "",
-    district: "",
-    province: "Bagmati",
-    landmark: "",
-    phone: "",
+  const [data, setData] = useState(() => {
+    try {
+      const cached = localStorage.getItem(`delivery_address_${user?.email || "default"}`);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        return {
+          line1: parsed.line1 || "",
+          line2: parsed.line2 || "",
+          district: parsed.city || parsed.district || "",
+          province: parsed.state || parsed.province || "Bagmati",
+          landmark: parsed.landmark || "",
+          phone: parsed.phone || "",
+        };
+      }
+    } catch (_e) {
+      // ignore
+    }
+    return {
+      line1: "",
+      line2: "",
+      district: "",
+      province: "Bagmati",
+      landmark: "",
+      phone: "",
+    };
   });
+
+  const [hasSavedAddress, setHasSavedAddress] = useState(() => {
+    try {
+      const cached = localStorage.getItem(`delivery_address_${user?.email || "default"}`);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        return Boolean(parsed.line1 && parsed.phone);
+      }
+    } catch (_e) {
+      // ignore
+    }
+    return false;
+  });
+
   const [paymentMethod, setPaymentMethod] = useState("cod");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [cartTotal, setCartTotal] = useState(0);
   const [cartLoading, setCartLoading] = useState(true);
+
+  // Fetch last used order address from backend for the logged-in user
+  useEffect(() => {
+    const fetchLastAddress = async () => {
+      if (!token) return;
+      try {
+        const res = await axios.get(`${url}/api/orders/last-address`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.data?.address) {
+          const addr = res.data.address;
+          setData((prev) => ({
+            line1: addr.line1 || prev.line1,
+            line2: addr.line2 || prev.line2,
+            district: addr.city || addr.district || prev.district,
+            province: addr.state || addr.province || prev.province || "Bagmati",
+            landmark: addr.landmark || prev.landmark,
+            phone: addr.phone || prev.phone,
+          }));
+          setHasSavedAddress(true);
+          try {
+            localStorage.setItem(
+              `delivery_address_${user?.email || "default"}`,
+              JSON.stringify(addr)
+            );
+          } catch (_e) {}
+        }
+      } catch (err) {
+        console.warn("Could not fetch last address:", err);
+      }
+    };
+    fetchLastAddress();
+  }, [url, token, user?.email]);
 
   useEffect(() => {
     const fetchCart = async () => {
@@ -56,6 +121,21 @@ const PlaceOrder = () => {
     setData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handleClearAddress = () => {
+    setData({
+      line1: "",
+      line2: "",
+      district: "",
+      province: "Bagmati",
+      landmark: "",
+      phone: "",
+    });
+    setHasSavedAddress(false);
+    try {
+      localStorage.removeItem(`delivery_address_${user?.email || "default"}`);
+    } catch (_e) {}
+  };
+
   const onMapLocationSelect = useCallback(
     ({ line1, line2, district, province }) => {
       setData((prev) => ({
@@ -73,8 +153,6 @@ const PlaceOrder = () => {
 
   const deliveryFee = cartTotal === 0 ? 0 : 50;
   const grandTotal = cartTotal === 0 ? 0 : cartTotal + deliveryFee;
-
-
 
   const onSubmitHandler = async (event) => {
     event.preventDefault();
@@ -94,7 +172,16 @@ const PlaceOrder = () => {
       postalCode: "00000",
       country: "Nepal",
       phone: data.phone,
+      landmark: data.landmark || undefined,
     };
+
+    // Cache to localStorage for fast pre-filling next time
+    try {
+      localStorage.setItem(
+        `delivery_address_${user?.email || "default"}`,
+        JSON.stringify(deliveryAddress)
+      );
+    } catch (_e) {}
 
     setLoading(true);
 
@@ -115,6 +202,10 @@ const PlaceOrder = () => {
     }
   };
 
+  const currentAddressLabel = data.line1
+    ? `${data.line1}${data.line2 ? `, ${data.line2}` : ""}`
+    : "";
+
   return (
     <form className="place-order" onSubmit={onSubmitHandler}>
       <div className="place-order-left">
@@ -123,7 +214,29 @@ const PlaceOrder = () => {
         {error && <p className="error-text">{error}</p>}
         {successMessage && <p className="success-text">{successMessage}</p>}
 
-        <BanepaLocationPicker onLocationSelect={onMapLocationSelect} />
+        {hasSavedAddress && (
+          <div className="saved-address-pill">
+            <div className="saved-address-text">
+              <span className="saved-address-badge">Auto-filled</span>
+              <span>
+                Using previous address {user?.email ? `for ${user.email}` : ""}
+              </span>
+            </div>
+            <button
+              type="button"
+              className="clear-address-btn"
+              onClick={handleClearAddress}
+              title="Click to enter a different address"
+            >
+              Reset / New Address
+            </button>
+          </div>
+        )}
+
+        <BanepaLocationPicker
+          onLocationSelect={onMapLocationSelect}
+          initialAddress={currentAddressLabel}
+        />
 
         <input
           name="line1"

@@ -24,4 +24,8 @@ export class DeliveryAddressDto {
 
   @IsString()
   phone: string;
+
+  @IsOptional()
+  @IsString()
+  landmark?: string;
 }
