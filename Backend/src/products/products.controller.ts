@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  Patch,
   Param,
   ParseIntPipe,
   Post,
@@ -17,6 +18,7 @@ import { extname, join } from "path";
 import { ApiBearerAuth, ApiConsumes } from "@nestjs/swagger";
 import { ProductsService } from "./products.service";
 import { CreateProductDto } from "./dto/create-product.dto";
+import { UpdateStockDto } from "./dto/update-stock.dto";
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
 import { RolesGuard } from "../auth/guards/roles.guard";
 import { Roles } from "../auth/decorators/roles.decorator";
@@ -72,6 +74,17 @@ export class ProductsController {
       dto.imageUrl = `/uploads/products/${image.filename}`;
     }
     return this.productsService.create(dto);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles("admin")
+  @Patch(":id/stock")
+  updateStock(
+    @Param("id", ParseIntPipe) id: number,
+    @Body() dto: UpdateStockDto,
+  ) {
+    return this.productsService.updateStock(id, dto.change);
   }
 
   @ApiBearerAuth()

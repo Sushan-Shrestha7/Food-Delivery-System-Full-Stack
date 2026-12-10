@@ -49,14 +49,15 @@ export class CartService {
     if (!product) {
       throw new NotFoundException("Product not found");
     }
-    if (product.stock < dto.quantity) {
-      throw new BadRequestException("Not enough stock available");
-    }
-
     const cart = await this.getOrCreateCart(userId);
     const existingItem = cart.items.find(
       (item) => item.productId === dto.productId,
     );
+    const requestedQuantity = (existingItem?.quantity ?? 0) + dto.quantity;
+    if (product.stock < requestedQuantity) {
+      throw new BadRequestException("Not enough stock available");
+    }
+
     if (existingItem) {
       existingItem.quantity += dto.quantity;
       await this.cartItemRepository.save(existingItem);
@@ -79,6 +80,10 @@ export class CartService {
     const item = cart.items.find((i) => i.productId === dto.productId);
     if (!item) {
       throw new NotFoundException("Item not found in cart");
+    }
+
+    if (item.product && item.product.stock < dto.quantity) {
+      throw new BadRequestException("Not enough stock available");
     }
 
     item.quantity = dto.quantity;

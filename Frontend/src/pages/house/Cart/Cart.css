@@ -11,7 +11,7 @@
   grid-template-columns: 1fr 2fr 1fr 1fr 1fr 0.5fr;
   align-items: center;
   gap: 20px;
-  color: #454545;
+  color: var(--color-text-secondary);
   font-size: 15px;
 }
 
@@ -21,7 +21,7 @@
 
 .cart-items-item {
   padding: 12px 0;
-  color: #212121;
+  color: var(--color-text);
   font-size: 16px;
 }
 
@@ -34,14 +34,14 @@
 
 .cart hr {
   height: 1px;
-  background-color: #e2e2e2;
+  background-color: var(--color-border);
   border: none;
   margin: 10px 0;
 }
 
 .cart-items-item .cross {
   cursor: pointer;
-  color: #ff4d4d;
+  color: var(--color-primary);
   font-size: 20px;
   font-weight: bold;
   text-align: center;
@@ -86,14 +86,14 @@
 .cart-totals-details {
   display: flex;
   justify-content: space-between;
-  color: #555;
+  color: var(--color-text-secondary);
   margin: 10px 0;
 }
 
 .cart-totals button {
   border: none;
-  color: white;
-  background-color: tomato;
+  color: var(--color-card);
+  background-color: var(--color-primary);
   width: 100%;
   padding: 12px 0;
   border-radius: 4px;
@@ -104,7 +104,7 @@
 }
 
 .cart-totals button:hover {
-  background-color: #e0533d;
+  background-color: var(--color-primary-hover);
 }
 
 .cart-promocode {
@@ -113,14 +113,14 @@
 }
 
 .cart-promocode p {
-  color: #555;
+  color: var(--color-text-secondary);
 }
 
 .cart-promocode-input {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #eaeaea;
+  background-color: var(--color-background-secondary);
   border-radius: 4px;
   margin-top: 10px;
   overflow: hidden;
@@ -137,10 +137,15 @@
 .cart-promocode-input button {
   width: max(10vw, 150px);
   padding: 12px 5px;
-  background-color: black;
+  background-color: var(--color-background-secondary);
   border: none;
-  color: white;
+  color: var(--color-text);
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cart-promocode-input button:hover {
+  background-color: var(--color-border);
   border-radius: 4px;
 }
 
@@ -154,19 +159,19 @@
     max-width: 100%;
   }
   .error-text {
-    color: #d32f2f;
+    color: var(--color-primary-hover);
     font-size: 14px;
     margin: 10px 0;
   }
 
   .empty-cart-text {
     padding: 30px 0;
-    color: #888;
+    color: var(--color-text-secondary);
     text-align: center;
   }
 
   .cart-totals button:disabled {
-    background-color: #ccc;
+    background-color: var(--color-border);
     cursor: not-allowed;
   }
 }

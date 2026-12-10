@@ -5,7 +5,7 @@
 }
 
 .food-display h2 {
-  color: #262626;
+  color: var(--color-text);
   font-weight: 600;
   font-size: clamp(1.3rem, 2vw, 1.7rem);
 }

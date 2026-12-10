@@ -37,7 +37,9 @@ export class OrdersService {
       const orderItems: OrderItem[] = [];
       let itemsTotal = 0;
 
-      for (const cartItem of cart.items) {
+      for (const cartItem of [...cart.items].sort(
+        (a, b) => a.productId - b.productId,
+      )) {
         const product = await manager.findOne(Product, {
           where: { id: cartItem.productId },
           lock: { mode: "pessimistic_write" },
@@ -109,7 +111,9 @@ export class OrdersService {
       const orderItems: OrderItem[] = [];
       let itemsTotal = 0;
 
-      for (const cartItem of cart.items) {
+      for (const cartItem of [...cart.items].sort(
+        (a, b) => a.productId - b.productId,
+      )) {
         const product = await manager.findOne(Product, {
           where: { id: cartItem.productId },
           lock: { mode: "pessimistic_write" },
@@ -231,13 +235,17 @@ export class OrdersService {
 
   async cancelOrder(userId: string, id: string, reason?: string) {
     return this.dataSource.transaction(async (manager) => {
-      const order = await manager.findOne(Order, {
-        where: { id, userId },
-        relations: { items: true },
-      });
+      const order = await manager
+        .createQueryBuilder(Order, "order")
+        .setLock("pessimistic_write")
+        .where("order.id = :id AND order.userId = :userId", { id, userId })
+        .getOne();
       if (!order) {
         throw new NotFoundException("Order not found");
       }
+      order.items = await manager.find(OrderItem, {
+        where: { order: { id: order.id } },
+      });
       if (
         ![
           OrderStatus.PLACED,

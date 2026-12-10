@@ -63,6 +63,14 @@ const AdminAnalytics = () => {
     topItems,
     revenueByCategory,
   } = analytics;
+  const theme = getComputedStyle(document.documentElement);
+  const primaryColor = theme.getPropertyValue("--color-primary").trim();
+  const primaryHoverColor = theme.getPropertyValue("--color-primary-hover").trim();
+  const secondaryBackgroundColor = theme
+    .getPropertyValue("--color-background-secondary")
+    .trim();
+  const secondaryTextColor = theme.getPropertyValue("--color-text-secondary").trim();
+  const accentColor = theme.getPropertyValue("--color-accent").trim();
 
   // Chart Data: Revenue by Day
   const revenueDayData = {
@@ -71,8 +79,8 @@ const AdminAnalytics = () => {
       {
         label: "Revenue (Rs)",
         data: revenueByDay.map((d) => d.revenue),
-        borderColor: "#ff4d4d",
-        backgroundColor: "rgba(255, 77, 77, 0.2)",
+        borderColor: primaryColor,
+        backgroundColor: `${primaryColor}33`,
         tension: 0.4,
         fill: true,
       },
@@ -91,7 +99,13 @@ const AdminAnalytics = () => {
           ordersByStatus.delivered,
           ordersByStatus.cancelled,
         ],
-        backgroundColor: ["#ffce56", "#36a2eb", "#9966ff", "#4bc0c0", "#ff6384"],
+        backgroundColor: [
+          primaryColor,
+          accentColor,
+          secondaryTextColor,
+          secondaryBackgroundColor,
+          primaryHoverColor,
+        ],
       },
     ],
   };
@@ -103,7 +117,7 @@ const AdminAnalytics = () => {
       {
         label: "Quantity Sold",
         data: topItems.map((item) => item.quantity),
-        backgroundColor: "#36a2eb",
+        backgroundColor: accentColor,
       },
     ],
   };

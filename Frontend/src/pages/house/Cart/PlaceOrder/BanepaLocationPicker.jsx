@@ -26,9 +26,9 @@ const createCustomPinIcon = () =>
     html: `
       <div class="banepa-marker-container">
         <svg class="banepa-marker-pin" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M18 0C8.06 0 0 8.06 0 18C0 31.5 18 44 18 44C18 44 36 31.5 36 18C36 8.06 27.94 0 18 0Z" fill="#ff4c24"/>
-          <circle cx="18" cy="17" r="7" fill="#ffffff"/>
-          <circle cx="18" cy="17" r="4" fill="#ff4c24"/>
+          <path d="M18 0C8.06 0 0 8.06 0 18C0 31.5 18 44 18 44C18 44 36 31.5 36 18C36 8.06 27.94 0 18 0Z" fill="var(--color-primary)"/>
+          <circle cx="18" cy="17" r="7" fill="var(--color-card)"/>
+          <circle cx="18" cy="17" r="4" fill="var(--color-primary)"/>
         </svg>
         <div class="banepa-marker-pulse"></div>
       </div>
@@ -96,8 +96,8 @@ export default function BanepaLocationPicker({ onLocationSelect, initialAddress 
       markerRef.current
         .bindPopup(
           `<div style="font-size: 13px; font-family: sans-serif; min-width: 130px;">
-            <strong style="color: #ff4c24;">📍 Marked Location</strong><br/>
-            <span style="color: #666;">Locating address...</span>
+            <strong style="color: var(--color-primary);">📍 Marked Location</strong><br/>
+            <span style="color: var(--color-text-secondary);">Locating address...</span>
           </div>`
         )
         .openPopup();
@@ -131,10 +131,10 @@ export default function BanepaLocationPicker({ onLocationSelect, initialAddress 
           markerRef.current
             .bindPopup(
               `<div style="font-size: 13px; font-family: sans-serif; line-height: 1.4;">
-                <strong style="color: #ff4c24;">📍 Delivery Point</strong><br/>
+                <strong style="color: var(--color-primary);">📍 Delivery Point</strong><br/>
                 <b>${line1}</b>
-                ${line2 ? `<br/><span style="color: #555; font-size: 12px;">${line2}</span>` : ""}
-                <br/><span style="color: #888; font-size: 11px;">(Drag marker anytime to adjust)</span>
+                ${line2 ? `<br/><span style="color: var(--color-text-secondary); font-size: 12px;">${line2}</span>` : ""}
+                <br/><span style="color: var(--color-text-secondary); font-size: 11px;">(Drag marker anytime to adjust)</span>
               </div>`
             )
             .openPopup();
@@ -157,7 +157,7 @@ export default function BanepaLocationPicker({ onLocationSelect, initialAddress 
           markerRef.current
             .bindPopup(
               `<div style="font-size: 13px; font-family: sans-serif;">
-                <strong style="color: #ff4c24;">📍 Delivery Point</strong><br/>
+                <strong style="color: var(--color-primary);">📍 Delivery Point</strong><br/>
                 <span>Banepa (${lat.toFixed(4)}, ${lng.toFixed(4)})</span>
               </div>`
             )

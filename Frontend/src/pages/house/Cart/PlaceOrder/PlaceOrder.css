@@ -22,9 +22,9 @@
   margin-bottom: 15px;
   width: 100%;
   padding: 10px;
-  border: 1px solid #c5c5c5;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  outline-color: tomato;
+  outline-color: var(--color-primary);
   font-size: 15px;
 }
 
@@ -37,27 +37,19 @@
   margin-bottom: 15px;
   width: 100%;
   padding: 10px;
-  border: 1px solid #c5c5c5;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  outline-color: tomato;
+  outline-color: var(--color-primary);
   font-size: 15px;
-  color: #333;
-  background-color: #fff;
+  color: var(--color-text);
+  background-color: var(--color-card);
   cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23555'><path d='M7 10l5 5 5-5z'/></svg>");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 16px;
-  padding-right: 36px;
   transition: border-color 0.2s ease;
 }
 
 .payment-method:hover,
 .payment-method:focus {
-  border-color: tomato;
+  border-color: var(--color-primary);
   outline: none;
 }
 
@@ -77,48 +69,51 @@
 .cart-totals-details {
   display: flex;
   justify-content: space-between;
-  color: #555;
+  color: var(--color-text-secondary);
   margin: 10px 0;
 }
 
 .cart-totals hr {
   margin: 10px 0;
   height: 1px;
-  background-color: #e2e2e2;
+  background-color: var(--color-border);
   border: none;
 }
 
 .cart-totals button {
   border: none;
-  color: white;
-  background-color: tomato;
+  color: var(--color-card);
+  background-color: var(--color-primary);
   width: 100%;
   padding: 12px 0;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
   margin-top: 20px;
   font-size: 15px;
   letter-spacing: 0.5px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .cart-totals button:hover {
-  background-color: #e0533d;
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
 }
 
 .cart-totals button:disabled {
-  background-color: #ccc;
+  background-color: var(--color-border);
   cursor: not-allowed;
 }
 
 .error-text {
-  color: #d32f2f;
+  color: var(--color-primary-hover);
   font-size: 14px;
   margin-bottom: 15px;
 }
 
 .success-text {
-  color: #2e7d32;
-  background-color: #e8f5e9;
+  color: var(--color-text);
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-accent);
   padding: 10px 14px;
   border-radius: 4px;
   font-size: 14px;
@@ -139,8 +134,8 @@
 
 /* ─── eSewa Payment Info Box ─── */
 .esewa-info-box {
-  background: linear-gradient(135deg, #edfff0 0%, #f0fff4 100%);
-  border: 1.5px solid #60bb46;
+  background: var(--color-background-secondary);
+  border: 1.5px solid var(--color-border);
   border-radius: 10px;
   padding: 16px 18px;
   margin-top: 4px;
@@ -165,19 +160,19 @@
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #60bb46;
-  box-shadow: 0 0 0 3px #b8f5a0;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(233, 162, 59, 0.22);
   flex-shrink: 0;
 }
 
 .esewa-info-box p {
-  color: #2d6a1e;
+  color: var(--color-text);
   font-size: 13.5px;
   margin: 0 0 6px;
 }
 
 .esewa-test-creds {
-  background: rgba(96, 187, 70, 0.12);
+  background: rgba(233, 162, 59, 0.14);
   border-radius: 6px;
   padding: 10px 12px;
   margin-top: 10px;
@@ -189,24 +184,23 @@
 }
 
 .esewa-test-creds code {
-  background: #d4f5c6;
-  color: #1a6a00;
+  background: var(--color-background);
+  color: var(--color-text);
   border-radius: 4px;
   padding: 1px 6px;
   font-family: monospace;
   font-weight: 600;
 }
 
-/* eSewa green submit button */
 .esewa-submit-btn {
-  background: linear-gradient(135deg, #60bb46 0%, #4da832 100%) !important;
-  box-shadow: 0 3px 12px rgba(96, 187, 70, 0.4);
+  background: var(--color-primary) !important;
+  box-shadow: 0 3px 12px rgba(240, 68, 56, 0.2);
   transition: all 0.2s ease !important;
 }
 
 .esewa-submit-btn:hover {
-  background: linear-gradient(135deg, #4da832 0%, #3d8e26 100%) !important;
-  box-shadow: 0 5px 16px rgba(96, 187, 70, 0.55) !important;
+  background: var(--color-primary-hover) !important;
+  box-shadow: 0 5px 16px rgba(240, 68, 56, 0.28) !important;
   transform: translateY(-1px);
 }
 
@@ -216,8 +210,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 10px 14px;
   margin-bottom: 16px;
@@ -229,13 +223,13 @@
   align-items: center;
   gap: 8px;
   font-size: 13.5px;
-  color: #0369a1;
+  color: var(--color-text-secondary);
   flex-wrap: wrap;
 }
 
 .saved-address-badge {
-  background: #0284c7;
-  color: #ffffff;
+  background: var(--color-accent);
+  color: var(--color-text);
   font-size: 11px;
   font-weight: 600;
   padding: 2px 7px;
@@ -245,9 +239,9 @@
 }
 
 .clear-address-btn {
-  background: none;
-  border: 1px solid #7dd3fc;
-  color: #0284c7;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
   font-size: 12px;
   padding: 4px 10px;
   border-radius: 4px;
@@ -257,7 +251,7 @@
 }
 
 .clear-address-btn:hover {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: var(--color-background-secondary);
+  color: var(--color-text);
 }
 

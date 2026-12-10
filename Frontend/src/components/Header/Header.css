@@ -35,7 +35,7 @@
 
 .header-content h2 {
   font-weight: 600;
-  color: aliceblue;
+  color: var(--color-card);
   font-size: max(2.8vw, 20px);
   line-height: 1.25;
   letter-spacing: -0.5px;
@@ -50,7 +50,7 @@
 }
 
 .header-tagline {
-  color: #fff;
+  color: var(--color-card);
   font-size: max(1.1vw, 15px);
   font-weight: 600;
   font-style: italic;

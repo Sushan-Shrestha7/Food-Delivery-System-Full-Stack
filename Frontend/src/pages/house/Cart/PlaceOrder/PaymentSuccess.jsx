@@ -137,9 +137,13 @@ const PaymentSuccess = () => {
               style={{
                 left: `${Math.random() * 100}%`,
                 animationDelay: `${Math.random() * 1.5}s`,
-                background: ["#60bb46", "#ffd700", "#ff6b6b", "#4ecdc4", "#a8e063"][
-                  i % 5
-                ],
+                background: [
+                  "var(--color-primary)",
+                  "var(--color-primary-hover)",
+                  "var(--color-accent)",
+                  "var(--color-background-secondary)",
+                  "var(--color-text-secondary)",
+                ][i % 5],
               }}
             />
           ))}

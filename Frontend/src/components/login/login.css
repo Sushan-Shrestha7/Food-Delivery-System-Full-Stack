@@ -14,7 +14,7 @@
 .login-container {
   width: 90%;
   max-width: 420px;
-  background: #ffffff;
+  background: var(--color-card);
   border-radius: 16px;
   padding: 32px;
   display: flex;
@@ -43,7 +43,7 @@
 
 .login-title h2 {
   font-size: 24px;
-  color: #1a1a1a;
+  color: var(--color-text);
   font-weight: 700;
   margin: 0;
 }
@@ -62,36 +62,36 @@
 }
 
 .otp-info-banner {
-  background-color: #fff8f6;
-  border: 1px solid #ffe2dc;
+  background-color: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   padding: 12px 16px;
   text-align: center;
 }
 
 .otp-info-banner p {
-  color: #4a4a4a;
+  color: var(--color-text-secondary);
   font-size: 13.5px;
   line-height: 1.4;
   margin: 0 0 6px 0;
 }
 
 .otp-target-email {
-  color: #ff6347;
+  color: var(--color-primary);
   font-weight: 600;
   word-break: break-all;
 }
 
 .otp-change-email-link {
   font-size: 12.5px;
-  color: #ff6347;
+  color: var(--color-primary);
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
 }
 
 .otp-change-email-link:hover {
-  color: #e54b2d;
+  color: var(--color-primary-hover);
 }
 
 .login-inputs {
@@ -102,19 +102,19 @@
 
 .login-inputs input {
   padding: 13px 16px;
-  border: 1.5px solid #e0e0e0;
+  border: 1.5px solid var(--color-border);
   border-radius: 10px;
   font-size: 14.5px;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
-  background-color: #fafafa;
-  color: #333;
+  background-color: var(--color-background);
+  color: var(--color-text);
 }
 
 .login-inputs input:focus {
-  border-color: #ff6347;
-  background-color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(255, 99, 71, 0.12);
+  border-color: var(--color-primary);
+  background-color: var(--color-card);
+  box-shadow: 0 0 0 3px rgba(240, 68, 56, 0.12);
 }
 
 .password-field {
@@ -156,8 +156,8 @@
   font-weight: 700;
   font-family: monospace, sans-serif;
   padding: 12px 16px !important;
-  border: 2px solid #ff6347 !important;
-  background-color: #ffffff !important;
+  border: 2px solid var(--color-primary) !important;
+  background-color: var(--color-card) !important;
 }
 
 .auth-alert {
@@ -169,23 +169,23 @@
 }
 
 .alert-success {
-  background-color: #eafaf1;
-  color: #1e7e34;
-  border: 1px solid #c3e6cb;
+  background-color: var(--color-background-secondary);
+  color: var(--color-text);
+  border: 1px solid var(--color-accent);
 }
 
 .alert-error {
-  background-color: #fdf2f2;
-  color: #d93025;
-  border: 1px solid #f5c6cb;
+  background-color: var(--color-background-secondary);
+  color: var(--color-primary-hover);
+  border: 1px solid var(--color-border);
 }
 
 .submit-btn {
   padding: 13px;
   border: none;
   border-radius: 10px;
-  background: #ff6347;
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-card);
   font-size: 15.5px;
   font-weight: 600;
   cursor: pointer;
@@ -193,7 +193,7 @@
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: #e54b2d;
+  background: var(--color-primary-hover);
 }
 
 .submit-btn:active:not(:disabled) {
@@ -214,36 +214,36 @@
 
 .otp-resend-section p {
   font-size: 13.5px;
-  color: #666;
+  color: var(--color-text-secondary);
   margin: 0;
 }
 
 .resend-countdown {
-  color: #888;
+  color: var(--color-text-secondary);
   font-weight: 600;
 }
 
 .resend-clickable {
-  color: #ff6347;
+  color: var(--color-primary);
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
 }
 
 .resend-clickable:hover {
-  color: #e54b2d;
+  color: var(--color-primary-hover);
 }
 
 .otp-back-link {
   font-size: 13px !important;
-  color: #888 !important;
+  color: var(--color-text-secondary) !important;
   cursor: pointer;
   transition: color 0.2s;
   margin-top: 4px !important;
 }
 
 .otp-back-link:hover {
-  color: #333 !important;
+  color: var(--color-text) !important;
   text-decoration: underline;
 }
 
@@ -255,26 +255,26 @@
 
 .login-condition input {
   margin-top: 3px;
-  accent-color: #ff6347;
+  accent-color: var(--color-primary);
   cursor: pointer;
 }
 
 .login-condition p {
   font-size: 12.5px;
-  color: #777;
+  color: var(--color-text-secondary);
   line-height: 1.4;
   margin: 0;
 }
 
 .auth-toggle-prompt {
   text-align: center;
-  color: #666;
+  color: var(--color-text-secondary);
   font-size: 13.5px;
   margin: 0;
 }
 
 .auth-toggle-prompt span {
-  color: #ff6347;
+  color: var(--color-primary);
   font-weight: 600;
   cursor: pointer;
   transition: color 0.2s;
@@ -282,7 +282,7 @@
 
 .auth-toggle-prompt span:hover {
   text-decoration: underline;
-  color: #e54b2d;
+  color: var(--color-primary-hover);
 }
 
 @media (max-width: 480px) {

@@ -1,7 +1,7 @@
 .banepa-picker-container {
   margin-bottom: 20px;
-  background: #ffffff;
-  border: 1px solid #e0e0e0;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -12,8 +12,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 10px 14px;
-  background: #fafafa;
-  border-bottom: 1px solid #eeeeee;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .banepa-picker-title {
@@ -22,7 +22,7 @@
   gap: 8px;
   font-size: 14px;
   font-weight: 600;
-  color: #333333;
+  color: var(--color-text);
 }
 
 .picker-icon {
@@ -31,9 +31,9 @@
 
 .banepa-loading-badge {
   font-size: 12px;
-  color: #ff4c24;
-  background: #fff0ed;
-  border: 1px solid #ffd6ce;
+  color: var(--color-primary);
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border);
   padding: 2px 8px;
   border-radius: 12px;
   font-weight: 500;
@@ -57,8 +57,8 @@
 
 .banepa-picker-footer {
   padding: 8px 14px;
-  background: #fafafa;
-  border-top: 1px solid #eeeeee;
+  background: var(--color-background);
+  border-top: 1px solid var(--color-border);
   font-size: 13px;
 }
 
@@ -66,13 +66,13 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #2e7d32;
+  color: var(--color-text);
   font-weight: 500;
 }
 
 .check-icon {
-  background: #2e7d32;
-  color: #ffffff;
+  background: var(--color-accent);
+  color: var(--color-text);
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -83,7 +83,7 @@
 }
 
 .banepa-hint-info {
-  color: #757575;
+  color: var(--color-text-secondary);
   font-style: normal;
   display: flex;
   align-items: center;
@@ -124,7 +124,7 @@
   transform: translateX(-50%);
   width: 14px;
   height: 6px;
-  background: rgba(255, 76, 36, 0.5);
+  background: rgba(240, 68, 56, 0.5);
   border-radius: 50%;
   animation: pulse-dot 1.6s infinite;
   pointer-events: none;

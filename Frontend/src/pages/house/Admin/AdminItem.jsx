@@ -29,6 +29,7 @@ const AddItem = () => {
   const [deleteMessage, setDeleteMessage] = useState({ text: "", type: "" });
   const [deleting, setDeleting] = useState(false);
   const [products, setProducts] = useState([]);
+  const [updatingStock, setUpdatingStock] = useState({});
   const [searchFilter, setSearchFilter] = useState("");
   const [loadingProducts, setLoadingProducts] = useState(false);
   const fetchProducts = async () => {
@@ -207,6 +208,30 @@ const AddItem = () => {
         type: "error",
       });
     }};
+
+  const handleStockChange = async (product, change) => {
+    setDeleteMessage({ text: "", type: "" });
+    setUpdatingStock((prev) => ({ ...prev, [product.id]: true }));
+    try {
+      const res = await axios.patch(
+        `${url}/api/products/${product.id}/stock`,
+        { change },
+        { headers: { Authorization: `Bearer ${token}` } },
+      );
+      setProducts((current) =>
+        current.map((item) =>
+          item.id === product.id ? { ...item, stock: res.data.stock } : item,
+        ),
+      );
+    } catch (err) {
+      setDeleteMessage({
+        text: err.response?.data?.message || `Failed to update ${product.name} stock.`,
+        type: "error",
+      });
+    } finally {
+      setUpdatingStock((prev) => ({ ...prev, [product.id]: false }));
+    }
+  };
 
   const filteredProducts = products.filter((p) =>
     p.name.toLowerCase().includes(searchFilter.toLowerCase()),
@@ -452,7 +477,29 @@ const AddItem = () => {
                             {item.category || "General"}
                           </span></td>
                         <td>Rs {item.price}</td>
-                        <td>{item.stock ?? 0}</td>
+                        <td>
+                          <div className="table-stock-control">
+                            <button
+                              type="button"
+                              className="table-stock-btn"
+                              aria-label={`Decrease ${item.name} stock`}
+                              disabled={updatingStock[item.id] || item.stock <= 0}
+                              onClick={() => handleStockChange(item, -1)}
+                            >
+                              −
+                            </button>
+                            <span>{item.stock ?? 0}</span>
+                            <button
+                              type="button"
+                              className="table-stock-btn"
+                              aria-label={`Increase ${item.name} stock`}
+                              disabled={updatingStock[item.id]}
+                              onClick={() => handleStockChange(item, 1)}
+                            >
+                              +
+                            </button>
+                          </div>
+                        </td>
                         <td style={{ textAlign: "center" }}>
                           <button
                             type="button"

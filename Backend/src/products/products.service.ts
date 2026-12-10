@@ -23,6 +23,25 @@ export class ProductsService {
     return product;
   }
 
+  async updateStock(id: number, change: number) {
+    const result = await this.productsRepository
+      .createQueryBuilder()
+      .update(Product)
+      .set({ stock: () => '"stock" + :change' })
+      .where('"id" = :id AND "stock" + :change >= 0', { id, change })
+      .execute();
+
+    if (!result.affected) {
+      const product = await this.productsRepository.findOne({ where: { id } });
+      if (!product) {
+        throw new NotFoundException("Product not found");
+      }
+      return product;
+    }
+
+    return this.findOne(id);
+  }
+
   create(dto: CreateProductDto) {
     const product = this.productsRepository.create(dto);
     return this.productsRepository.save(product);

@@ -1,12 +1,46 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap");
+
+:root {
+  --color-primary: #F04438;
+  --color-primary-hover: #D93229;
+  --color-background: #FFF8F2;
+  --color-background-secondary: #FCE8DE;
+  --color-text: #33231F;
+  --color-text-secondary: #78645C;
+  --color-card: #FFFFFF;
+  --color-border: #F1DED3;
+  --color-accent: #E9A23B;
+  --shadow-soft: 0 8px 24px rgba(51, 35, 31, 0.08);
+  --icon-filter: brightness(0) saturate(100%) invert(12%) sepia(17%) saturate(876%) hue-rotate(324deg) brightness(91%) contrast(89%);
+}
+
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  font-family: "Outfit", sans-serif;
+  font-family: "Inter", sans-serif;
 }
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Poppins", sans-serif;
+}
+
 body {
   min-height: 100vh;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  background-image:
+    linear-gradient(rgba(255, 248, 242, 0.84), rgba(255, 248, 242, 0.84)),
+    url("./assets/frontend_assets/ugrachandi_background.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
 }
 a {
   text-decoration: none;
