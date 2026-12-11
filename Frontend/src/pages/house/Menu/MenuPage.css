@@ -1,0 +1,27 @@
+.menu-page {
+  min-height: 70vh;
+  padding-bottom: 60px;
+}
+
+.menu-page-hero {
+  min-height: 220px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: linear-gradient(rgba(27, 18, 15, 0.68), rgba(27, 18, 15, 0.68)),
+    url("../../../assets/frontend_assets/momo.png") center / cover;
+  color: #ffffff;
+}
+
+.menu-page-hero p {
+  margin: 0 0 8px;
+  color: #f6b54a;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.menu-page-hero h1 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 64px);
+}

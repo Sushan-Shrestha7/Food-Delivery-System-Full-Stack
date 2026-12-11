@@ -1,0 +1,92 @@
+.about-page-hero {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: linear-gradient(rgba(25, 16, 13, 0.72), rgba(25, 16, 13, 0.72)),
+    url("../../../assets/frontend_assets/momo.png") center 48% / cover;
+  color: #ffffff;
+}
+
+.about-page-hero p {
+  color: #f6b54a;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.about-page-hero h1 {
+  margin: 8px 0 0;
+  font-size: clamp(38px, 6vw, 68px);
+}
+
+.about-page-intro {
+  max-width: 1180px;
+  margin: 70px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.about-page-image img {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.section-kicker {
+  color: var(--color-primary);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.about-page-copy h2 {
+  margin: 8px 0 18px;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.15;
+}
+
+.about-page-copy p {
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 60px max(24px, calc((100% - 1180px) / 2));
+  background: #201713;
+  color: #ffffff;
+}
+
+.about-values article {
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+}
+
+.about-values span {
+  color: #f6b54a;
+  font-weight: 700;
+}
+
+.about-values p {
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.7;
+}
+
+@media (max-width: 800px) {
+  .about-page-intro {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-values {
+    grid-template-columns: 1fr;
+  }
+}

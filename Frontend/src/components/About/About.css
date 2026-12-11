@@ -1,0 +1,138 @@
+.about-us {
+  position: relative;
+  width: 100vw;
+  min-height: 470px;
+  margin: 40px 0;
+  margin-left: calc(50% - 50vw);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  scroll-margin-top: 110px;
+}
+
+.about-us-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(51, 35, 31, 0.58);
+  z-index: 1;
+}
+
+.about-us-content {
+  position: relative;
+  z-index: 2;
+  width: min(760px, calc(100% - 40px));
+  text-align: center;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  animation: aboutFadeIn 0.8s ease-out both;
+}
+
+.about-us-content h2 {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0;
+}
+
+.about-us-content p {
+  max-width: 700px;
+  font-size: clamp(0.98rem, 1.5vw, 1.125rem);
+  line-height: 1.75;
+  color: #ffffff;
+  margin: 0;
+  animation: aboutFadeIn 0.8s ease-out 0.12s both;
+}
+
+.about-us-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #33231f;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.6px;
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  box-shadow: 0 6px 14px rgba(51, 35, 31, 0.16);
+  animation: aboutFadeIn 0.8s ease-out 0.24s both;
+}
+
+.about-us-button:hover {
+  background: #fff8f2;
+  color: #33231f;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(51, 35, 31, 0.22);
+}
+
+@keyframes aboutFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .about-us {
+    min-height: 420px;
+  }
+
+  .about-us-content {
+    gap: 18px;
+  }
+
+  .about-us-content p {
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-us {
+    min-height: 390px;
+    margin: 24px 0;
+    background-position: 58% center;
+  }
+
+  .about-us-content {
+    width: calc(100% - 32px);
+  }
+
+  .about-us-content h2 {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+  }
+
+  .about-us-content p {
+    font-size: 0.95rem;
+  }
+
+  .about-us-button {
+    min-height: 38px;
+    padding: 8px 16px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-us-content,
+  .about-us-content p,
+  .about-us-button {
+    animation: none;
+  }
+}

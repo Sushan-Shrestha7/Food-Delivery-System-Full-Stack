@@ -1,12 +1,350 @@
-.header {
-  height: 34vw;
-  min-height: 320px;
-  margin: 30px auto;
-  border-radius: 24px;
-  background-image: url("../../assets/frontend_assets/momo.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  position: relative;
+.home-page {
   overflow: hidden;
+  background: #fffaf6;
+}
+
+.home-section-kicker {
+  color: var(--color-primary);
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.promo-section {
+  max-width: 1180px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 64px 24px;
+  display: grid;
+  grid-template-columns: minmax(280px, 40%) 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 72px);
+  background: #fff5e8;
+  color: var(--color-text);
+}
+
+.promo-image {
+  width: 100%;
+}
+
+.promo-image img {
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 16px;
+  box-shadow: 0 16px 36px rgba(51, 35, 31, 0.12);
+}
+
+.promo-content {
+  max-width: 590px;
+}
+
+.promo-content h2 {
+  margin: 8px 0 16px;
+  color: var(--color-text);
+  font-size: clamp(34px, 4.5vw, 54px);
+  line-height: 1.05;
+}
+
+.promo-kicker {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.promo-description-en,
+.promo-description-np {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.promo-description-np {
+  margin-top: 14px;
+}
+
+.home-primary-button,
+.home-outline-button {
+  min-width: 150px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.home-primary-button {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.home-primary-button:hover,
+.home-outline-button:hover {
+  transform: translateY(-2px);
+}
+
+.signature-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 90px 24px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(36px, 7vw, 84px);
+  align-items: center;
+}
+
+.signature-collage {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 210px);
+  gap: 12px;
+}
+
+.signature-collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.signature-collage img:nth-child(1),
+.signature-collage img:nth-child(4) {
+  border-radius: 40px 12px 12px 12px;
+}
+
+.signature-content h2 {
+  margin: 8px 0 16px;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.08;
+}
+
+.signature-content > p:not(.home-section-kicker) {
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.home-outline-button {
+  min-width: 116px;
+  height: 40px;
+  border: 1px solid #000000;
+  color: #ffffff;
+  background: #000000;
+  font-size: 14px;
+}
+
+.food-gallery {
+  padding: 90px max(24px, calc((100% - 1180px) / 2));
+  background: #f8eee7;
+}
+
+.gallery-heading {
+  max-width: 680px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.gallery-heading h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(34px, 5vw, 54px);
+}
+
+.gallery-heading > p:last-child {
+  color: var(--color-text-secondary);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.gallery-grid figure {
+  height: 280px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.gallery-grid figure:hover img {
+  transform: scale(1.05);
+}
+
+.visit-section {
+  min-height: 300px;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 50px;
+  padding: 55px max(24px, calc((100% - 1180px) / 2));
+  background: #f04438;
+  color: #ffffff;
+}
+
+.visit-heading p {
+  margin: 0 0 6px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.visit-heading h2 {
+  margin: 0;
+  font-size: clamp(38px, 5vw, 58px);
+}
+
+.visit-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.visit-details div {
+  min-height: 120px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 10px;
+}
+
+.visit-details span {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  opacity: 0.78;
+}
+
+.visit-details p {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.reviews-section {
+  padding: 90px max(24px, calc((100% - 1180px) / 2));
+  background: #ffffff;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.review-card {
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: #fffaf6;
+  box-shadow: 0 10px 28px rgba(51, 35, 31, 0.06);
+}
+
+.review-stars {
+  color: #d99a2b;
+  letter-spacing: 3px;
+}
+
+.review-card > p {
+  flex: 1;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.review-card h3 {
+  margin: 12px 0 0;
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .signature-section,
+  .visit-section {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-section {
+    grid-template-columns: minmax(260px, 42%) 1fr;
+    gap: 30px;
+  }
+
+  .signature-collage {
+    grid-template-rows: repeat(2, 180px);
+  }
+
+  .visit-details,
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .promo-section {
+    grid-template-columns: 1fr;
+    padding: 48px 18px;
+    gap: 26px;
+  }
+
+  .promo-image {
+    width: min(100%, 420px);
+    margin: 0 auto;
+  }
+
+  .promo-content,
+  .signature-section,
+  .food-gallery,
+  .reviews-section {
+    padding-inline: 18px;
+  }
+
+  .promo-content {
+    padding-block: 44px;
+  }
+
+  .signature-section {
+    padding-block: 60px;
+  }
+
+  .signature-collage {
+    grid-template-rows: repeat(2, 150px);
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid figure {
+    height: 240px;
+  }
+
+  .visit-section {
+    padding-inline: 18px;
+  }
 }

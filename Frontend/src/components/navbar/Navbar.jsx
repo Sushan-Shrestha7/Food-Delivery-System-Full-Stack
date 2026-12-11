@@ -1,16 +1,17 @@
 import React, { useState, useContext, useEffect } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import "./Navbar.css";
 import { assets } from "../../assets/frontend_assets/assets";
 import { StoreContext } from "../../content/storeContext";
 import { imageMap } from "../../utils/imageMap";
 
-const Navbar = ({ setShowLogin }) => {
+const Navbar = ({ setShowLogin, language, setLanguage }) => {
   const [menu, setMenu] = useState("HOME");
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [allProducts, setAllProducts] = useState([]);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const {
     token,
@@ -37,6 +38,10 @@ const Navbar = ({ setShowLogin }) => {
     fetchProducts();
   }, [url]);
 
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
   const logout = () => {
     localStorage.removeItem("token");
     setToken("");
@@ -49,11 +54,10 @@ const Navbar = ({ setShowLogin }) => {
 
   const scrollToSection = (sectionId, menuName) => {
     setMenu(menuName);
-    if (window.location.pathname !== "/") {
-      navigate("/");
+    if (location.pathname !== "/menu" && sectionId === "food-display") {
+      navigate("/menu");
       setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
       }, 100);
       return;
     }
@@ -88,27 +92,30 @@ const Navbar = ({ setShowLogin }) => {
         <img src={assets.logo} alt="Logo" className="navbar-logo" />
       </Link>
 
-      <ul className="navbar-links">
-        <li className={menu === "HOME" ? "active" : ""} onClick={scrollToTop}>
-          Home
+      <button
+        type="button"
+        className={`navbar-menu-toggle ${mobileOpen ? "open" : ""}`}
+        aria-label="Toggle navigation"
+        aria-expanded={mobileOpen}
+        onClick={() => setMobileOpen((open) => !open)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+
+      <ul className={`navbar-links ${mobileOpen ? "mobile-open" : ""}`}>
+        <li>
+          <NavLink to="/" end>Home</NavLink>
         </li>
-        <li
-          className={menu === "MENU" ? "active" : ""}
-          onClick={() => scrollToSection("food-display", "MENU")}
-        >
-          Menu
+        <li>
+          <NavLink to="/menu" onClick={() => setMenu("MENU")}>Menu</NavLink>
         </li>
-        <li
-          className={menu === "ABOUT" ? "active" : ""}
-          onClick={() => scrollToSection("footer", "ABOUT")}
-        >
-          About
+        <li>
+          <NavLink to="/about" onClick={() => setMenu("ABOUT")}>About Us</NavLink>
         </li>
-        <li
-          className={menu === "CONTACT" ? "active" : ""}
-          onClick={() => scrollToSection("footer-contact", "CONTACT")}
-        >
-          Contact
+        <li>
+          <NavLink to="/contact" onClick={() => setMenu("CONTACT")}>Contact</NavLink>
         </li>
         {isAdmin && (
           <li

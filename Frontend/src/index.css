@@ -42,6 +42,10 @@ body {
   background-size: cover;
   background-attachment: fixed;
 }
+
+html {
+  scroll-behavior: smooth;
+}
 a {
   text-decoration: none;
   color: inherit;
