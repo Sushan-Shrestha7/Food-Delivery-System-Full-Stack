@@ -13,41 +13,55 @@
 
 .promo-section {
   max-width: 1180px;
-  min-height: 0;
-  margin: 0 auto;
-  padding: 64px 24px;
+  min-height: 480px;
+  margin: 32px auto 28px;
+  padding: clamp(28px, 4vw, 48px);
   display: grid;
-  grid-template-columns: minmax(280px, 40%) 1fr;
+  grid-template-columns: minmax(300px, 0.92fr) minmax(380px, 1.08fr);
   align-items: center;
-  gap: clamp(36px, 6vw, 72px);
-  background: #fff5e8;
+  gap: clamp(36px, 5vw, 64px);
+  background: linear-gradient(135deg, #fff7ec 0%, #fee8d8 100%);
+  border: 1px solid rgba(240, 68, 56, 0.08);
+  border-radius: 28px;
   color: var(--color-text);
+  box-shadow: 0 18px 48px rgba(51, 35, 31, 0.09);
+  overflow: hidden;
 }
 
 .promo-image {
   width: 100%;
+  height: 100%;
+  max-height: 390px;
 }
 
 .promo-image img {
   width: 100%;
-  height: auto;
-  max-height: 440px;
-  aspect-ratio: auto;
-  object-fit: contain;
+  height: 100%;
+  min-height: 340px;
+  max-height: 390px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   display: block;
-  border-radius: 16px;
-  box-shadow: 0 16px 36px rgba(51, 35, 31, 0.12);
+  border-radius: 20px;
+  box-shadow: 0 14px 34px rgba(51, 35, 31, 0.14);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.promo-image:hover img {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(51, 35, 31, 0.18);
 }
 
 .promo-content {
-  max-width: 590px;
+  max-width: 560px;
 }
 
 .promo-content h2 {
   margin: 8px 0 16px;
   color: var(--color-text);
-  font-size: clamp(34px, 4.5vw, 54px);
-  line-height: 1.05;
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .promo-kicker {
@@ -63,8 +77,8 @@
 .promo-description-np {
   margin: 0;
   color: var(--color-text-secondary);
-  line-height: 1.8;
-  font-size: 16px;
+  line-height: 1.75;
+  font-size: 15.5px;
 }
 
 .promo-description-np {
@@ -95,43 +109,51 @@
 
 .signature-section {
   max-width: 1180px;
-  margin: 0 auto;
-  padding: 90px 24px;
+  margin: 28px auto 32px;
+  padding: clamp(28px, 4vw, 48px);
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(36px, 7vw, 84px);
+  grid-template-columns: minmax(440px, 1.12fr) minmax(300px, 0.88fr);
+  gap: clamp(36px, 5vw, 64px);
   align-items: center;
+  background: linear-gradient(135deg, #fff7ec 0%, #fee8d8 100%);
+  border: 1px solid rgba(240, 68, 56, 0.08);
+  border-radius: 28px;
+  box-shadow: 0 18px 48px rgba(51, 35, 31, 0.09);
+  overflow: hidden;
 }
 
 .signature-collage {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: repeat(2, 210px);
-  gap: 12px;
+  grid-template-rows: repeat(2, 190px);
+  gap: 14px;
 }
 
 .signature-collage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(51, 35, 31, 0.09);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.signature-collage img:nth-child(1),
-.signature-collage img:nth-child(4) {
-  border-radius: 40px 12px 12px 12px;
+.signature-collage img:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(51, 35, 31, 0.14);
 }
 
 .signature-content h2 {
   margin: 8px 0 16px;
-  font-size: clamp(36px, 5vw, 58px);
-  line-height: 1.08;
+  font-size: clamp(34px, 4.5vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .signature-content > p:not(.home-section-kicker) {
   color: var(--color-text-secondary);
-  line-height: 1.8;
-  margin-bottom: 24px;
+  line-height: 1.75;
+  margin-bottom: 22px;
 }
 
 .home-outline-button {
@@ -281,18 +303,22 @@
 }
 
 @media (max-width: 900px) {
-  .signature-section,
   .visit-section {
     grid-template-columns: 1fr;
   }
 
   .promo-section {
-    grid-template-columns: minmax(260px, 42%) 1fr;
-    gap: 30px;
+    grid-template-columns: minmax(260px, 0.9fr) minmax(300px, 1.1fr);
+    gap: 32px;
+  }
+
+  .signature-section {
+    grid-template-columns: minmax(380px, 1.05fr) minmax(260px, 0.95fr);
+    gap: 32px;
   }
 
   .signature-collage {
-    grid-template-rows: repeat(2, 180px);
+    grid-template-rows: repeat(2, 168px);
   }
 
   .visit-details,
@@ -305,35 +331,108 @@
   }
 }
 
-@media (max-width: 560px) {
-  .promo-section {
+@media (max-width: 760px) {
+  .promo-section,
+  .signature-section {
+    width: calc(100% - 36px);
+    margin-left: auto;
+    margin-right: auto;
     grid-template-columns: 1fr;
-    padding: 48px 18px;
-    gap: 26px;
+  }
+
+  .promo-section {
+    gap: 28px;
   }
 
   .promo-image {
-    width: min(100%, 420px);
-    margin: 0 auto;
+    max-height: 360px;
   }
 
-  .promo-content,
-  .signature-section,
-  .food-gallery,
-  .reviews-section {
-    padding-inline: 18px;
+  .promo-image img {
+    min-height: 280px;
+    max-height: 360px;
   }
 
   .promo-content {
-    padding-block: 44px;
+    max-width: 680px;
   }
 
   .signature-section {
-    padding-block: 60px;
+    gap: 28px;
   }
 
   .signature-collage {
-    grid-template-rows: repeat(2, 150px);
+    grid-template-rows: repeat(2, min(34vw, 200px));
+  }
+
+  .signature-content {
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 560px) {
+  .promo-section {
+    width: calc(100% - 24px);
+    min-height: 0;
+    margin: 16px auto 20px;
+    padding: 14px;
+    border-radius: 20px;
+    gap: 22px;
+  }
+
+  .promo-image {
+    max-height: 300px;
+  }
+
+  .promo-image img {
+    min-height: 240px;
+    max-height: 300px;
+    aspect-ratio: 1.25 / 1;
+    border-radius: 14px;
+  }
+
+  .promo-content {
+    padding: 8px 6px 18px;
+  }
+
+  .promo-content h2 {
+    font-size: clamp(29px, 9vw, 38px);
+  }
+
+  .promo-description-en,
+  .promo-description-np {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .signature-section {
+    width: calc(100% - 24px);
+    margin: 20px auto 24px;
+    padding: 14px;
+    border-radius: 20px;
+    gap: 22px;
+  }
+
+  .signature-collage {
+    grid-template-rows: repeat(2, min(37vw, 170px));
+    gap: 8px;
+  }
+
+  .signature-collage img {
+    border-radius: 12px;
+  }
+
+  .signature-content {
+    padding: 8px 6px 18px;
+  }
+
+  .signature-content h2 {
+    font-size: clamp(29px, 9vw, 38px);
+  }
+
+  .food-gallery,
+  .reviews-section {
+    padding-inline: 18px;
   }
 
   .gallery-grid {

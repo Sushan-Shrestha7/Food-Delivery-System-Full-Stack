@@ -5,6 +5,16 @@ import { food_list } from "../assets/frontend_assets/assets";
 export const StoreContext = createContext(null);
 
 const url = "http://localhost:5000";
+const CART_STORAGE_KEY = "ugrachandi_cart";
+
+const readSavedCart = () => {
+  try {
+    const savedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY));
+    return savedCart && typeof savedCart === "object" ? savedCart : {};
+  } catch {
+    return {};
+  }
+};
 
 const parseJwt = (token) => {
   try {
@@ -17,7 +27,7 @@ const parseJwt = (token) => {
 };
 
 const StoreContextProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState({});
+  const [cartItems, setCartItems] = useState(readSavedCart);
   const [token, updateToken] = useState(localStorage.getItem("token") || "");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -33,10 +43,17 @@ const StoreContextProvider = ({ children }) => {
     headers: { Authorization: `Bearer ${token}` },
   };
 
+  useEffect(() => {
+    const savedCart = Object.fromEntries(
+      Object.entries(cartItems).filter(([, quantity]) => Number(quantity) > 0),
+    );
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(savedCart));
+  }, [cartItems]);
+
   // Load cart
   const loadCart = useCallback(async () => {
     if (!token) {
-      setCartItems({});
+      setCartItems(readSavedCart());
       return;
     }
 
@@ -54,6 +71,7 @@ const StoreContextProvider = ({ children }) => {
         "Failed to load cart:",
         error.response?.data || error.message,
       );
+      setCartItems(readSavedCart());
     }
   }, [token]);
 
@@ -61,10 +79,14 @@ const StoreContextProvider = ({ children }) => {
   const addToCart = async (itemId) => {
     if (!token) return alert("Please sign in first!");
 
-    setCartItems((prev) => ({
-      ...prev,
-      [itemId]: (prev[itemId] || 0) + 1,
-    }));
+    setCartItems((prev) => {
+      const next = {
+        ...prev,
+        [itemId]: (prev[itemId] || 0) + 1,
+      };
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(next));
+      return next;
+    });
 
     try {
       await axios.post(
@@ -82,12 +104,17 @@ const StoreContextProvider = ({ children }) => {
   const removeFromCart = async (itemId) => {
     if (!token) return;
 
-    const quantity = (cartItems[itemId] || 0) - 1;
-
-    setCartItems((prev) => ({
-      ...prev,
-      [itemId]: Math.max(quantity, 0),
-    }));
+    const quantity = Math.max((cartItems[itemId] || 0) - 1, 0);
+    setCartItems((prev) => {
+      const next = { ...prev };
+      if (quantity === 0) {
+        delete next[itemId];
+      } else {
+        next[itemId] = quantity;
+      }
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(next));
+      return next;
+    });
 
     try {
       if (quantity <= 0) {
@@ -108,6 +135,7 @@ const StoreContextProvider = ({ children }) => {
   // Clear cart
   const clearCart = async () => {
     setCartItems({});
+    localStorage.removeItem(CART_STORAGE_KEY);
 
     if (!token) return;
 

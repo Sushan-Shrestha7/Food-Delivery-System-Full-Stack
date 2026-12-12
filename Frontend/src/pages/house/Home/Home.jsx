@@ -6,13 +6,13 @@ import momo from "../../../assets/frontend_assets/momo.png";
 import momo1 from "../../../assets/frontend_assets/momo_1.png";
 import sakuwa from "../../../assets/frontend_assets/sakuwa.jpg";
 import friedRice from "../../../assets/frontend_assets/fried rice.jpg";
-import friedChicken from "../../../assets/frontend_assets/fried chicken.jpg";
-import food1 from "../../../assets/frontend_assets/food_1.png";
-import food2 from "../../../assets/frontend_assets/food_2.png";
-import food3 from "../../../assets/frontend_assets/food_3.png";
-import food4 from "../../../assets/frontend_assets/food_4.png";
-import food5 from "../../../assets/frontend_assets/food_5.png";
-import food6 from "../../../assets/frontend_assets/food_6.png";
+import springRolls from "../../../assets/frontend_assets/food_7.png";
+import chickenSandwich from "../../../assets/frontend_assets/food_13.png";
+import chickenWrap from "../../../assets/frontend_assets/menu_2.png";
+import friedPotato from "../../../assets/frontend_assets/fried potato.jpg";
+import noodles from "../../../assets/frontend_assets/menu_8.png";
+import burger from "../../../assets/frontend_assets/burger.jpg";
+import pizza from "../../../assets/frontend_assets/pizza.jpg";
 
 const Home = ({ language = "en" }) => {
   const np = language === "np";
@@ -25,10 +25,10 @@ const Home = ({ language = "en" }) => {
     signatureText: np
       ? "स्थानीय स्वाद, ताजा सामग्री र अत्यधिक प्रेमका साथ तयार गरिएको हाम्रो उत्कृष्ट नयाँरी र नेपाली खानाहरू।"
       : "Traditional Newari and Nepali favorites, prepared with fresh ingredients, local flavor and genuine care.",
-    galleryTitle: np ? "हाम्रा स्वादिष्ट परिकारहरू" : "A Taste Worth Sharing",
+    galleryTitle: "A Taste Worth Sharing",
     galleryText: np
-      ? "प्रत्येक परिकारमा परम्परा, स्वाद र नयाँ अनुभव।"
-      : "Discover comforting classics and fresh favorites made for every occasion.",
+      ? "मौलिक नेपाली परिकारदेखि आधुनिक फास्ट फुडसम्मका नयाँ र स्वादिष्ट परिकारहरूको विशेष संग्रहको स्वाद लिनुहोस्।"
+      : "Explore a delicious collection of authentic Nepali specialties and modern fast-food favorites, carefully selected to bring something new to every taste.",
   };
 
   return (
@@ -75,9 +75,16 @@ const Home = ({ language = "en" }) => {
           <p>{text.galleryText}</p>
         </div>
         <div className="gallery-grid">
-          {[food1, food2, food3, food4, food5, food6].map((image, index) => (
-            <figure key={index}>
-              <img src={image} alt={`Ugrachandi featured dish ${index + 1}`} />
+          {[
+            [burger, "Cheese burger"],
+            [pizza, "Pepperoni pizza"],
+            [chickenSandwich, "Chicken sandwich"],
+            [chickenWrap, "Chicken wrap"],
+            [friedPotato, "French fries"],
+            [noodles, "Chicken noodles"],
+          ].map(([image, alt]) => (
+            <figure key={alt}>
+              <img src={image} alt={alt} />
             </figure>
           ))}
         </div>

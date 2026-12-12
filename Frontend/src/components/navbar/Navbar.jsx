@@ -1,4 +1,4 @@
-import React, { useState, useContext, useEffect } from "react";
+import React, { useState, useContext, useEffect, useRef } from "react";
 import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import axios from "axios";
 import "./Navbar.css";
@@ -12,6 +12,7 @@ const Navbar = ({ setShowLogin, language, setLanguage }) => {
   const [showSearch, setShowSearch] = useState(false);
   const [allProducts, setAllProducts] = useState([]);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const profileRef = useRef(null);
 
   const {
     token,
@@ -41,6 +42,35 @@ const Navbar = ({ setShowLogin, language, setLanguage }) => {
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!showProfileMenu) return;
+
+    const closeOnOutsideClick = (event) => {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target)
+      ) {
+        setShowProfileMenu(false);
+      }
+    };
+
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setShowProfileMenu(false);
+      }
+    };
+
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    document.addEventListener("touchstart", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", closeOnOutsideClick);
+      document.removeEventListener("touchstart", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [showProfileMenu]);
 
   const logout = () => {
     localStorage.removeItem("token");
@@ -118,18 +148,13 @@ const Navbar = ({ setShowLogin, language, setLanguage }) => {
           <NavLink to="/contact" onClick={() => setMenu("CONTACT")}>Contact</NavLink>
         </li>
         {isAdmin && (
-          <li
-            className={
-              location.pathname.startsWith("/admin")
-                ? "active admin-nav-link"
-                : "admin-nav-link"
-            }
-            onClick={() => {
-              setMenu("ADMIN");
-              navigate("/admin/add-item");
-            }}
-          >
-            Add Item
+          <li>
+            <NavLink
+              to="/admin/add-item"
+              onClick={() => setMenu("ADMIN")}
+            >
+              Add Item
+            </NavLink>
           </li>)}
       </ul>
 
@@ -206,18 +231,29 @@ const Navbar = ({ setShowLogin, language, setLanguage }) => {
           <button className="navbar-sign-in" onClick={() => setShowLogin(true)}>
             Sign In
           </button>) : (
-          <div className="navbar-profile">
+          <div className="navbar-profile" ref={profileRef}>
             <img
               src={assets.profile_icon}
               alt="Profile"
               className="navbar-profile-icon"
+              role="button"
+              tabIndex={0}
+              aria-expanded={showProfileMenu}
+              aria-haspopup="menu"
               onClick={() => setShowProfileMenu((prev) => !prev)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setShowProfileMenu((prev) => !prev);
+                }
+              }}
             />
             {showProfileMenu && (
-              <ul className="navbar-profile-dropdown">
+              <ul className="navbar-profile-dropdown" role="menu">
                 {isAdmin && (
                   <>
                     <li
+                      role="menuitem"
                       onClick={() => {
                         setShowProfileMenu(false);
                         navigate("/admin/add-item");
@@ -229,12 +265,18 @@ const Navbar = ({ setShowLogin, language, setLanguage }) => {
                     <hr />
                   </>
                 )}
-                <li onClick={() => navigate("/orders")}>
+                <li
+                  role="menuitem"
+                  onClick={() => {
+                    setShowProfileMenu(false);
+                    navigate("/orders");
+                  }}
+                >
                   <img src={assets.bag_icon} alt="Orders" />
                   <p>Orders</p>
                 </li>
                 <hr />
-                <li onClick={logout}>
+                <li role="menuitem" onClick={logout}>
                   <img src={assets.logout_icon} alt="Logout" />
                   <p>Logout</p>
                 </li></ul>

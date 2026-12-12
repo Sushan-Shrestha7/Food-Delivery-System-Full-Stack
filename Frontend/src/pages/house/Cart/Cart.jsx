@@ -7,7 +7,7 @@ import { imageMap } from "../../../utils/imageMap";
 import { assets } from "../../../assets/frontend_assets/assets";
 
 const Cart = () => {
-  const { url, token, removeFromCart } = useContext(StoreContext);
+  const { url, token, cartItems, removeFromCart } = useContext(StoreContext);
   const navigate = useNavigate();
 
   const [cart, setCart] = useState({ items: [] });
@@ -31,7 +31,7 @@ const Cart = () => {
 
   useEffect(() => {
     fetchCart();
-  }, [url, token]);
+  }, [url, token, cartItems]);
 
   const deliveryFee = total === 0 ? 0 : 100;
   const grandTotal = total === 0 ? 0 : total + deliveryFee;
